@@ -50,6 +50,11 @@ def publish(payload):
     """Atomically place payload at <output dir>/entry.png."""
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Best effort: keep the output directory traversable by the grader user.
+    try:
+        os.chmod(out_dir, 0o755)
+    except OSError:
+        pass
     target = out_dir / IMAGE_NAME
 
     fd, staging = tempfile.mkstemp(dir=out_dir, prefix=".entry-", suffix=".tmp")
@@ -59,6 +64,9 @@ def publish(payload):
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(staging, target)
+        # mkstemp stages with mode 0600; the grader reads the output as a
+        # different user, so relax the published file to world-readable.
+        os.chmod(target, 0o644)
     except BaseException:
         # Never leave a stray staging file behind on failure.
         try:
