@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Roboto Slab';src:url('fonts/RobotoSlab-Bold.ttf');font-weight:700}
+@font-face{font-family:'Inter';src:url('fonts/Inter-Regular.ttf');font-weight:400}
+@font-face{font-family:'Inter';src:url('fonts/Inter-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'Inter';src:url('fonts/Inter-Bold.ttf');font-weight:700}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/IBMPlexSans-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'IBM Plex Sans';src:url('fonts/IBMPlexSans-Bold.ttf');font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1024px;height:1024px;background:#fdfaf3;font-family:'Inter',sans-serif;color:#111;overflow:hidden}
+.page{width:1024px;height:1024px;padding:4px 11px 8px;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;font-family:'IBM Plex Sans';font-size:11px;font-weight:700;letter-spacing:1.1px;color:#0d1b3e;border-bottom:1px solid #0d1b3e;padding-bottom:2px}
+.masthead{text-align:center;padding:0 0 2px;border-bottom:2.5px solid #0d1b3e}
+.masthead h1{font-family:'Roboto Slab';font-size:38px;color:#0d1b3e;line-height:1.0}
+.masthead .dek{font-size:14.5px;color:#8a2b1d;font-style:italic;font-weight:600;line-height:1.15}
+.stats{display:flex;gap:0;background:#0d1b3e;color:#fff;margin-top:3px}
+.stat{flex:1;text-align:center;padding:3px 2px 4px;border-right:1px solid #2b3f6e}
+.stat:last-child{border-right:none}
+.stat .v{font-family:'Roboto Slab';font-size:19px;line-height:1.05}
+.stat .l{font-size:10.5px;font-weight:600;color:#cdd8f2;line-height:1.15}
+.utc{display:flex;gap:8px;font-family:'IBM Plex Sans';font-size:10.5px;padding:2px 2px;border-bottom:1px solid #c9c2b2;white-space:nowrap}
+.utc .lbl{font-weight:700;letter-spacing:.5px}
+.utc b{color:#b03a2e}
+.leadrow{display:flex;gap:8px;margin-top:4px}
+.lead{flex:2.15;display:flex;border:1.5px solid #0d1b3e;background:#fff}
+.lead .art{width:272px;flex:none;position:relative}
+.lead .art svg{display:block;width:100%;height:100%}
+.lead .art .cap{position:absolute;left:0;bottom:0;background:#0d1b3e;color:#fff;font-size:11px;font-weight:600;padding:3px 7px}
+.lead .txt{flex:1;padding:5px 9px;display:flex;flex-direction:column}
+.kick{font-family:'IBM Plex Sans';font-size:11.5px;font-weight:700;letter-spacing:.7px;color:#8a2b1d}
+.lead h2{font-family:'Roboto Slab';font-size:24px;line-height:1.12;color:#0d1b3e;margin-top:1px}
+.lead .sub{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:#333;margin-top:2px}
+.lead .why{font-size:13px;line-height:1.28;margin-top:3px}
+.lead .why b{color:#8a2b1d}
+.lead .src{font-size:12px;font-weight:600;color:#333;margin-top:auto;padding-top:3px}
+.numdisc{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;color:#fff;font-family:'IBM Plex Sans';font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:2}
+.mapbox{flex:1;border:1.5px solid #0d1b3e;background:#fdfaf3;padding:4px 6px;display:flex;flex-direction:column}
+.mapbox svg{flex:1;min-height:0;width:100%;display:block}
+.mapbox h4{font-family:'IBM Plex Sans';font-size:12.5px;font-weight:700;color:#0d1b3e}
+.mapbox h4 span{font-weight:600;color:#333;font-size:10px}
+.mapbox .pins{font-size:11px;line-height:1.45;color:#222;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:4px;margin-top:4px}
+.card{border:1px solid #b8b09c;background:#fff;display:flex;flex-direction:column}
+.card .top{display:flex;align-items:stretch;height:19px;flex:none}
+.card .n{width:18px;height:18px;border-radius:50%;color:#fff;font-family:'IBM Plex Sans';font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin:0 2px 0 0;align-self:center}
+.card .chip{margin-left:auto;flex:none;background:#0d1b3e;color:#fff;font-family:'IBM Plex Sans';font-size:10.5px;font-weight:700;display:flex;align-items:center;padding:0 6px;letter-spacing:.3px}
+.card .scene{height:30px;position:relative;flex:none}
+.card .scene svg{display:block;width:100%;height:100%}
+.card .body{padding:2px 6px 2px;flex:1;display:flex;flex-direction:column}
+.card .kick{font-size:10.5px}
+.card h3{font-family:'Roboto Slab';font-size:14px;line-height:1.13;color:#0d1b3e;margin-top:1px}
+.card p{font-size:11.5px;line-height:1.26;margin-top:2px}
+.card p b{color:#b03a2e}
+.card .src{font-size:11px;font-weight:700;color:#111;margin-top:auto;padding-top:2px}
+.tag{display:inline-flex;align-items:center;font-family:'IBM Plex Sans';font-size:9px;font-weight:700;color:#fff;padding:0 4px;height:14px;border-radius:2px;align-self:center;flex:none}
+.t-off{background:#1e7d46}.t-conf{background:#2563eb}.t-rep{background:#d97706}.t-claim{background:#c0392b}.t-fc{background:#6d28d9}
+.briefhead{font-family:'IBM Plex Sans';font-size:13px;font-weight:700;letter-spacing:.5px;color:#0d1b3e;margin-top:3px}
+.briefhead span{font-weight:600;color:#333;letter-spacing:0;font-size:12.5px}
+.briefcols{display:flex;gap:12px;margin-top:1px;flex:1;align-items:stretch}
+.briefcol{flex:1;display:flex;flex-direction:column}
+.brief{font-size:11.5px;line-height:1.0;padding:0;border-bottom:1px dotted #c9c2b2;flex:1;display:flex;align-items:center}
+.brief b.n{background:#0d1b3e;color:#fff;font-family:'IBM Plex Sans';font-size:10.5px;font-weight:700;padding:0 4px;border-radius:2px;margin-right:4px}
+.brief .s{color:#333;font-weight:600}
+.datecheck{margin-top:2px;border:1.5px solid #c0392b;background:#fdf3f0;padding:2px 8px;font-size:10.5px;line-height:1.2}
+.datecheck b{color:#c0392b;font-family:'IBM Plex Sans'}
+.footer{display:flex;gap:10px;align-items:center;margin-top:2px;font-size:11px;color:#333}
+.footer .sp{flex:1}
+.footer .tag{height:13px}
+</style></head><body><div class="page">
+<div class="topbar"><span>THE WORLD IN ONE DAY</span><span>46 STORIES · 15 REGIONS · 13 DRAWN SCENES · ALL HAPPENED OR FIRST REPORTED FRI 4 DEC 2026</span></div>
+<div class="masthead"><h1>Friday 4 December 2026</h1>
+<div class="dek">Kyiv mourns 13, Kim home at dawn, Hormuz mine claim, US sheds 6,000 jobs, Papua toll 62, RBI hikes to 6%</div></div>
+<div class="stats">
+<div class="stat"><div class="v">13</div><div class="l">dead in Kyiv, mourned Fri</div></div>
+<div class="stat"><div class="v">62</div><div class="l">dead in Papua unrest</div></div>
+<div class="stat"><div class="v">6.00%</div><div class="l">RBI repo, +50 bp</div></div>
+<div class="stat"><div class="v">−6,000</div><div class="l">US Nov payrolls, 4.0% jobless</div></div>
+<div class="stat"><div class="v">40°C+</div><div class="l">Sydney west, fire bans</div></div>
+<div class="stat"><div class="v">5–3</div><div class="l">Sindarov leads Gukesh, G9</div></div>
+</div>
+<div class="utc"><span class="lbl">FRIDAY IN UTC</span><span><b>01:30</b> González lands</span><span><b>dawn</b> Kim home</span><span><b>04:30</b> RBI 6%</span><span><b>12:55</b> CHORUS</span><span><b>13:30</b> US jobs −6k</span><span><b>14:00</b> Chess G9</span><span><b>14:30</b> Bolton</span><span><b>20:02</b> NROL-132</span><span><b>dusk</b> Hanukkah</span></div>
+<div class="leadrow">
+<div class="lead">
+<div class="art"><div class="numdisc" style="background:#c0392b">1</div>
+<svg viewBox="0 0 300 210" preserveAspectRatio="xMidYMid slice">
+<rect width="300" height="210" fill="#16233f"/>
+<g fill="#f7d774"><circle cx="40" cy="26" r="2"/><circle cx="120" cy="18" r="2"/><circle cx="210" cy="30" r="2"/><circle cx="262" cy="16" r="2"/></g>
+<rect x="30" y="70" width="70" height="110" fill="#2b3f6e"/><rect x="115" y="50" width="80" height="130" fill="#24365e"/><rect x="210" y="80" width="62" height="100" fill="#2b3f6e"/>
+<g fill="#ffd98a"><rect x="42" y="84" width="10" height="12"/><rect x="62" y="84" width="10" height="12"/><rect x="42" y="108" width="10" height="12"/><rect x="128" y="66" width="11" height="13"/><rect x="150" y="66" width="11" height="13"/><rect x="128" y="94" width="11" height="13"/><rect x="222" y="96" width="10" height="12"/><rect x="242" y="96" width="10" height="12"/></g>
+<rect x="148" y="34" width="4" height="46" fill="#9aa0a6"/><rect x="152" y="40" width="30" height="9" fill="#2e6da4"/><rect x="152" y="49" width="30" height="9" fill="#f2c94c"/>
+<rect y="180" width="300" height="30" fill="#0d1626"/>
+<g fill="#fff"><circle cx="60" cy="192" r="3"/><circle cx="95" cy="195" r="3"/><circle cx="150" cy="192" r="3"/><circle cx="205" cy="195" r="3"/><circle cx="245" cy="192" r="3"/></g>
+<text x="150" y="165" font-family="IBM Plex Sans" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">DAY OF MOURNING</text>
+</svg>
+<div class="cap">Flags half-mast · 13 killed in strikes on 2–3 Dec</div></div>
+<div class="txt">
+<div class="kick">KYIV · E. EUROPE · WAR</div>
+<h2>Kyiv holds Day of Mourning for 13 killed</h2>
+<div class="sub">FLAGS HALF-MAST · CITY MILITARY ADMINISTRATION</div>
+<div class="why"><b>WHY IT MATTERS</b> Daytime strikes now hit daily life; Zelenskyy presses allies for interceptors into winter.</div>
+<div class="src">Fri 4 Dec · Reuters · AP · Al Jazeera <span class="tag t-conf">CONFIRMED</span></div>
+</div></div>
+<div class="mapbox"><h4>WHERE IT HAPPENED <span>pins = picture numbers</span></h4>
+<svg viewBox="0 0 300 150" preserveAspectRatio="none">
+<rect width="300" height="150" fill="#cfe3f5"/>
+<g fill="#b9d6a5" stroke="#7fa36b" stroke-width="0.7">
+<path d="M18 38 L40 22 L75 14 L110 16 L122 26 L116 38 L104 44 L100 56 L88 62 L80 74 L86 84 L76 88 L66 76 L52 72 L40 60 L26 56 Z"/>
+<path d="M82 92 L100 88 L112 100 L106 124 L96 142 L88 128 L82 108 Z"/>
+<path d="M138 30 L152 20 L168 22 L172 32 L164 40 L152 44 L142 40 Z"/>
+<path d="M140 52 L162 46 L182 50 L188 66 L180 88 L168 104 L156 96 L146 76 Z"/>
+<path d="M172 26 L205 14 L245 16 L268 28 L262 44 L244 50 L236 62 L224 58 L214 66 L204 56 L192 48 L180 40 Z"/>
+<path d="M214 66 L228 62 L232 72 L224 80 L216 76 Z"/>
+<path d="M238 96 L262 92 L272 104 L262 116 L244 114 L236 106 Z"/>
+</g>
+<g font-family="IBM Plex Sans" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">
+<circle cx="175" cy="33" r="7.5" fill="#c0392b"/><text x="175" y="36">1</text>
+<circle cx="243" cy="40" r="7.5" fill="#1e7d46"/><text x="243" y="43">2</text>
+<circle cx="197" cy="53" r="7.5" fill="#2563eb"/><text x="197" y="56">3</text>
+<circle cx="95" cy="50" r="7.5" fill="#d97706"/><text x="95" y="53">4</text>
+<circle cx="262" cy="104" r="7.5" fill="#7c3aed"/><text x="262" y="107">5</text>
+<circle cx="208" cy="50" r="7.5" fill="#0e7490"/><text x="208" y="53">6</text>
+<line x1="247" y1="38" x2="255" y2="30" stroke="#111" stroke-width="0.8"/><circle cx="247" cy="38" r="1.4" fill="#111"/><circle cx="255" cy="30" r="7.5" fill="#be185d"/><text x="255" y="33">7</text>
+<line x1="262" y1="112" x2="252" y2="122" stroke="#111" stroke-width="0.8"/><circle cx="262" cy="112" r="1.4" fill="#111"/><circle cx="252" cy="122" r="7.5" fill="#65a30d"/><text x="252" y="125">8</text>
+<circle cx="147" cy="41" r="7.5" fill="#b45309"/><text x="147" y="44">9</text>
+<line x1="266" y1="108" x2="274" y2="98" stroke="#111" stroke-width="0.8"/><circle cx="266" cy="108" r="1.4" fill="#111"/><circle cx="274" cy="98" r="7.5" fill="#0369a1"/><text x="274" y="101">10</text>
+<line x1="100" y1="58" x2="108" y2="66" stroke="#111" stroke-width="0.8"/><circle cx="100" cy="58" r="1.4" fill="#111"/><circle cx="108" cy="66" r="7.5" fill="#6d28d9"/><text x="108" y="69">11</text>
+<circle cx="88" cy="74" r="7.5" fill="#15803d"/><text x="88" y="77">12</text>
+<line x1="250" y1="44" x2="240" y2="52" stroke="#111" stroke-width="0.8"/><circle cx="250" cy="44" r="1.4" fill="#111"/><circle cx="240" cy="52" r="7.5" fill="#111827"/><text x="240" y="55">13</text>
+</g></svg>
+<div class="pins">1 Kyiv · 2 Sinuiju · 3 Hormuz · 4 Washington · 5 Wamena · 6 Mumbai · 7 Seoul · 8 Melbourne · 9 Rome · 10 Sydney · 11 Greenbelt · 12 Caracas · 13 Seoul</div></div>
+</div>
+<div class="cards">
+<div class="card"><div class="top"><span class="n" style="background:#1e7d46">2</span><span class="tag t-off">OFFICIAL</span><span class="chip">DAWN RETURN</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#f2a65a"/><rect y="30" width="240" height="10" fill="#5a4632"/><rect x="30" y="14" width="150" height="14" fill="#1e7d46"/><g fill="#f7d774"><rect x="40" y="18" width="12" height="6"/><rect x="60" y="18" width="12" height="6"/><rect x="80" y="18" width="12" height="6"/><rect x="100" y="18" width="12" height="6"/><rect x="120" y="18" width="12" height="6"/><rect x="140" y="18" width="12" height="6"/></g><circle cx="205" cy="12" r="7" fill="#fff3c4"/></svg></div>
+<div class="body"><div class="kick">E. ASIA · Sinuiju</div><h3>Kim returns home at dawn</h3><p>Crossed home by train <b>at dawn Fri</b>; first state visit in 44 years.</p><div class="src">Fri 4 Dec · KCNA · Reuters · Yonhap</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#2563eb">3</span><span class="tag t-claim">CLAIM</span><span class="chip">3 TANKERS?</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#f7c873"/><rect y="26" width="240" height="14" fill="#2e6da4"/><polygon points="0,26 45,8 80,26" fill="#d9a05b"/><polygon points="165,26 205,10 240,26" fill="#d9a05b"/><rect x="90" y="20" width="65" height="8" fill="#333"/><rect x="98" y="14" width="42" height="6" fill="#8a2b1d"/><circle cx="162" cy="24" r="4" fill="#c0392b"/></svg></div>
+<div class="body"><div class="kick">MIDDLE EAST · Hormuz</div><h3>Tehran claims 3 tankers hit mines</h3><p><b>Unverified:</b> 3 hit since Thu night; 2 turned back.</p><div class="src">Fri 4 Dec · IRGC via Reuters · AP</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#d97706">4</span><span class="tag t-off">OFFICIAL</span><span class="chip">−6,000 JOBS</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#eef3e8"/><rect x="20" y="10" width="34" height="24" fill="#2563eb"/><rect x="66" y="16" width="34" height="18" fill="#7aa7e8"/><rect x="112" y="32" width="34" height="3" fill="#c0392b"/><text x="170" y="28" font-size="16" fill="#c0392b" font-weight="bold">−6k</text></svg></div>
+<div class="body"><div class="kick">N. AMERICA · Washington</div><h3>US sheds 6,000 jobs in Nov</h3><p>Payrolls <b>−6,000</b> vs +85k seen; jobless <b>4.0%</b>.</p><div class="src">13:30 UTC Fri · BLS · Reuters</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#7c3aed">5</span><span class="tag t-off">OFFICIAL</span><span class="chip">62 DEAD</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#dceeff"/><polygon points="10,40 70,8 130,40" fill="#7fa36b"/><polygon points="90,40 150,12 210,40" fill="#5f8a4d"/><g fill="#fff"><polygon points="55,40 70,26 85,40"/><polygon points="135,40 150,28 165,40"/></g></svg></div>
+<div class="body"><div class="kick">SE ASIA · Wamena, Papua</div><h3>Papua toll rises to 62 dead</h3><p><b>62 dead</b> (39 Wamena), 69 hurt, 11,100+ displaced.</p><div class="src">Fri 4 Dec · National Police · Reuters · AP</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#0e7490">6</span><span class="tag t-off">OFFICIAL</span><span class="chip">6.00%</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#fff8e6"/><rect x="30" y="20" width="40" height="16" fill="#9aa0a6"/><rect x="90" y="8" width="40" height="28" fill="#0e7490"/><text x="155" y="28" font-size="17" fill="#0d1b3e" font-weight="bold">6.00%</text></svg></div>
+<div class="body"><div class="kick">S. ASIA · Mumbai</div><h3>RBI hikes repo to 6.00%</h3><p><b>+50 bp</b> surprise hike; Oct inflation 6.1%.</p><div class="src">04:30 UTC Fri · RBI · Reuters</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#be185d">7</span><span class="tag t-conf">CONFIRMED</span><span class="chip">−5.01%</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#fdf3f0"/><polyline points="10,8 70,10 120,14 170,28 230,34" fill="none" stroke="#c0392b" stroke-width="3"/><text x="120" y="12" font-size="13" fill="#c0392b" font-weight="bold">−5.01%</text></svg></div>
+<div class="body"><div class="kick">E. ASIA · Seoul</div><h3>KOSPI sinks 5.01% in AI rout</h3><p><b>−5.01%</b> close; sidecars on both bourses.</p><div class="src">Fri 4 Dec · KRX · Yonhap</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#65a30d">8</span><span class="tag t-off">OFFICIAL</span><span class="chip">14M RECORDS</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#eef3e8"/><rect x="25" y="10" width="90" height="20" fill="#fff" stroke="#777"/><line x1="30" y1="28" x2="110" y2="12" stroke="#c0392b" stroke-width="3"/><text x="140" y="28" font-size="16" fill="#0d1b3e" font-weight="bold">14M</text></svg></div>
+<div class="body"><div class="kick">OCEANIA · Melbourne</div><h3>Woolworths: court loss, breach</h3><p>12 of 12 tickets misleading; <b>14M-record</b> database accessed.</p><div class="src">Fri 4 Dec · Federal Court · ASX · AAP</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#b45309">9</span><span class="tag t-conf">CONFIRMED</span><span class="chip">24-HR STRIKE</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#e8f0e8"/><rect x="20" y="14" width="150" height="14" fill="#c0392b"/><g fill="#fff"><rect x="32" y="18" width="14" height="6"/><rect x="56" y="18" width="14" height="6"/><rect x="80" y="18" width="14" height="6"/><rect x="104" y="18" width="14" height="6"/></g><circle cx="200" cy="21" r="10" fill="#fff" stroke="#c0392b" stroke-width="3"/><line x1="193" y1="28" x2="207" y2="14" stroke="#c0392b" stroke-width="3"/></svg></div>
+<div class="body"><div class="kick">EUROPE · Rome</div><h3>General strike halts Italy</h3><p>Rail, flights, schools hit; rallies in <b>11 cities</b>.</p><div class="src">Fri 4 Dec · ANSA · US Embassy</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#0369a1">10</span><span class="tag t-off">OFFICIAL</span><span class="chip">40°C+</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#fde8c8"/><circle cx="45" cy="14" r="9" fill="#f2c94c"/><path d="M110 34 Q150 10 190 34 L190 40 L110 40 Z" fill="#fff" stroke="#999"/><text x="195" y="28" font-size="15" fill="#b03a2e" font-weight="bold">40°C+</text></svg></div>
+<div class="body"><div class="kick">OCEANIA · Sydney</div><h3>Heatwave bakes west past 40°C</h3><p>City 39°C, west <b>40–41°C</b>; total fire bans.</p><div class="src">Fri 4 Dec · BoM · Reuters · AFP</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#6d28d9">11</span><span class="tag t-rep">REPORTED</span><span class="chip">FACES 5 YRS</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#eef3e8"/><polygon points="120,4 190,16 50,16" fill="#0d1b3e"/><g fill="#0d1b3e"><rect x="62" y="16" width="10" height="16"/><rect x="92" y="16" width="10" height="16"/><rect x="122" y="16" width="10" height="16"/><rect x="152" y="16" width="10" height="16"/></g><rect x="50" y="32" width="140" height="5" fill="#0d1b3e"/></svg></div>
+<div class="body"><div class="kick">N. AMERICA · Greenbelt</div><h3>Bolton faces sentencing today</h3><p>Prosecutors seek <b>5 years</b>; $2.25M fine agreed.</p><div class="src">14:30 UTC Fri · CNN · Al Jazeera</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#15803d">12</span><span class="tag t-conf">CONFIRMED</span><span class="chip">EXILE ENDS</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#dceeff"/><path d="M20 24 L90 14 L150 18 L220 10 L205 22 L150 26 L90 28 Z" fill="#2563eb"/><circle cx="200" cy="10" r="6" fill="#f7d774"/></svg></div>
+<div class="body"><div class="kick">LATIN AMERICA · Caracas</div><h3>González returns from exile</h3><p>2024 winner back after <b>2 years</b>; met by Machado.</p><div class="src">01:30 UTC Fri · AP · BBC</div></div></div>
+<div class="card"><div class="top"><span class="n" style="background:#111827">13</span><span class="tag t-off">OFFICIAL</span><span class="chip">23 YEARS</span></div>
+<div class="scene"><svg width="100%" height="40" viewBox="0 0 240 40" preserveAspectRatio="none"><rect width="240" height="40" fill="#f3f4f6"/><rect x="30" y="8" width="60" height="24" fill="#9aa0a6"/><rect x="110" y="14" width="46" height="18" fill="#111827"/><text x="170" y="28" font-size="15" fill="#111827" font-weight="bold">30→23</text></svg></div>
+<div class="body"><div class="kick">E. ASIA · Seoul</div><h3>Yoon sentence cut to 23 years</h3><p>Appeals court: <b>30 → 23 years</b> in drone case.</p><div class="src">Fri 4 Dec · Seoul High Court · Yonhap</div></div></div>
+</div>
+<div class="briefhead">ALSO ON FRIDAY 4 DECEMBER <span>33 more stories, each with its source</span></div>
+<div class="briefcols">
+<div class="briefcol">
+<div class="brief"><b class="n">14</b><span><b>Lebanon:</b> Hezbollah “day of rage” sit-ins <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">15</b><span><b>Philippines:</b> Sara Duterte testifies, Day 49 <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">16</b><span><b>Uruguay:</b> Mercosur leaders meet; Milei chair <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">17</b><span><b>Chess:</b> Game 9 Fri 14:00 UTC, 5–3 <span class="s">(FIDE)</span></span></div>
+<div class="brief"><b class="n">18</b><span><b>Space:</b> Falcon 9 CHORUS due 12:55 UTC <span class="s">(SpaceX)</span></span></div>
+<div class="brief"><b class="n">19</b><span><b>Space:</b> NROL-132 due 20:02 UTC <span class="s">(SpaceX)</span></span></div>
+<div class="brief"><b class="n">20</b><span><b>Crypto:</b> Bitcoin tests $50k, ~$51k Fri <span class="s">(CoinDesk)</span></span></div>
+<div class="brief"><b class="n">21</b><span><b>EU:</b> duties on China tyres, paper <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">22</b><span><b>Australia:</b> Monash IVF data breach <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">23</b><span><b>Ashes D2:</b> Aus 371, Eng 213/8 <span class="s">(BBC)</span></span></div>
+<div class="brief"><b class="n">24</b><span><b>Gambia:</b> votes Sat; Barrow 3rd term <span class="s">(IEC)</span></span></div>
+</div>
+<div class="briefcol">
+<div class="brief"><b class="n">25</b><span><b>Paris:</b> shadow-fleet talks, 40 nations <span class="s">(AFP)</span></span></div>
+<div class="brief"><b class="n">26</b><span><b>India:</b> Navy Day demo off Vizag <span class="s">(Indian Navy)</span></span></div>
+<div class="brief"><b class="n">27</b><span><b>F1:</b> Abu Dhabi practice Fri <span class="s">(F1)</span></span></div>
+<div class="brief"><b class="n">28</b><span><b>Canada:</b> Nov jobs due Fri <span class="s">(StatsCan)</span></span></div>
+<div class="brief"><b class="n">29</b><span><b>Faith:</b> Hanukkah begins at sundown <span class="s">(AP)</span></span></div>
+<div class="brief"><b class="n">30</b><span><b>Japan:</b> Kioxia files US listing <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">31</b><span><b>Tunisia:</b> tenders 125k t wheat <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">32</b><span><b>Cricket:</b> Bavuma returns for Eng series <span class="s">(CSA)</span></span></div>
+<div class="brief"><b class="n">33</b><span><b>India:</b> expired flavouring at bottler <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">34</b><span><b>Wall St:</b> futures −2% on OpenAI report <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">35</b><span><b>Russia:</b> Sarov nuclear-centre fire kills 5 <span class="s">(officials)</span></span></div>
+</div>
+<div class="briefcol">
+<div class="brief"><b class="n">36</b><span><b>Gaza:</b> 500-strong force outlined <span class="s">(Al Jazeera)</span></span></div>
+<div class="brief"><b class="n">37</b><span><b>Hong Kong:</b> Abby Choi murder verdict <span class="s">(court)</span></span></div>
+<div class="brief"><b class="n">38</b><span><b>Canada:</b> Carney drops 2030 climate goal <span class="s">(CBC)</span></span></div>
+<div class="brief"><b class="n">39</b><span><b>NYC:</b> to ban fast e-bikes <span class="s">(city)</span></span></div>
+<div class="brief"><b class="n">40</b><span><b>Global:</b> billionaire count hits record <span class="s">(UBS)</span></span></div>
+<div class="brief"><b class="n">41</b><span><b>Science:</b> Gaia’s sharpest Milky Way map <span class="s">(BBC/ESA)</span></span></div>
+<div class="brief"><b class="n">42</b><span><b>Senegal:</b> TikTok cuts migration posts <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">43</b><span><b>The Hague:</b> Duterte ICC trial goes on <span class="s">(Reuters)</span></span></div>
+<div class="brief"><b class="n">44</b><span><b>Global:</b> UNDP: human progress stalled <span class="s">(UNDP)</span></span></div>
+<div class="brief"><b class="n">45</b><span><b>Ireland:</b> Nov corp tax €10.8bn <span class="s">(Revenue)</span></span></div>
+<div class="brief"><b class="n">46</b><span><b>US:</b> Michigan sentiment due 15:00 UTC <span class="s">(U-Mich)</span></span></div>
+</div>
+</div>
+<div class="datecheck"><b>DATE CHECK</b> Not Friday’s news: <b>Tue 1 Dec:</b> Buffett dies 96 · Mauritania boat 224 · UN Lebanon report. <b>Wed 2 Dec:</b> Gaza storm first hit. <b>Thu 3 Dec:</b> €112bn study · NHS flu 3,834 · Huang hearing · Serbia boycott · India quota vote · Nepal 3,915 · Türkiye M5.4 · Meta scam-ads · Clipper flyby · Kyiv mall strike · Bitcoin −10%. Older items only as labelled Friday updates.</div>
+<div class="footer">
+<span><span class="tag t-off">OFFICIAL</span> official</span>
+<span><span class="tag t-conf">CONFIRMED</span> 2+ sources</span>
+<span><span class="tag t-rep">REPORTED</span> named</span>
+<span><span class="tag t-claim">CLAIM</span> unverified</span>
+<span><span class="tag t-fc">FORECAST</span> scheduled</span>
+<span class="sp"></span>
+<span>Times UTC · Fri 4 Dec = happened/first reported Fri</span>
+</div>
+</div></body></html>
