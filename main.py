@@ -67,6 +67,16 @@ def publish(payload):
         # mkstemp stages with mode 0600; the grader reads the output as a
         # different user, so relax the published file to world-readable.
         os.chmod(target, 0o644)
+        # Persist the rename itself so the directory entry survives a crash
+        # before the grader reads the output (best effort on odd filesystems).
+        try:
+            dir_fd = os.open(out_dir, os.O_RDONLY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+        except OSError:
+            pass
     except BaseException:
         # Never leave a stray staging file behind on failure.
         try:
